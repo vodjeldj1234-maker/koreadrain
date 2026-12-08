@@ -132,9 +132,12 @@ def page(b, p):
     title = "%s %s 시공 업체 | %s" % (p["name"], top, S["name"])
     desc = p["desc"].rstrip() + " " + S["phone"]
     canonical = S["domain"] + url(p)
-    ld = json.dumps({"@context": "https://schema.org", "@type": "WebPage", "name": title, "url": canonical,
+    ld = json.dumps([{"@context": "https://schema.org", "@type": "WebPage", "name": title, "url": canonical,
                      "description": desc, "inLanguage": "ko",
-                     "publisher": {"@type": "Organization", "name": S["name"], "telephone": S["phone"]}}, ensure_ascii=False)
+                     "publisher": {"@type": "Organization", "name": S["name"], "telephone": S["phone"]}},
+                    {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [   # 12/08 화면 위치 줄과 같게
+                        {"@type": "ListItem", "position": 1, "name": "장소별 안내", "item": S["domain"] + url()},
+                        {"@type": "ListItem", "position": 2, "name": p["name"], "item": canonical}]}], ensure_ascii=False)
     cells = "".join('<div class="cell"><div class="t"><b><a href="%s" style="color:inherit;text-decoration:none">%s %s &rsaquo;</a></b>'
                     '<span>%s %s</span></div></div>'
                     % (_svc_url(b, p, s["key"]), html.escape(p["name"]), html.escape(SVC_NAME[s["key"]]),

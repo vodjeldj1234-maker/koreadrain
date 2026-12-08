@@ -114,8 +114,12 @@ def build(b, cases, cfg):
     title = "%s 시공 사례 %d곳 | %s" % (cfg["label"], len(cases), SITE["name"])
     desc = cfg["list_desc"]
     canonical = SITE["domain"] + url(cfg)
-    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "description": desc, "url": canonical,
-          "isPartOf": {"@type": "WebSite", "name": SITE["name"], "url": SITE["domain"]}}
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "CollectionPage", "name": title, "description": desc, "url": canonical,
+         "isPartOf": {"@type": "WebSite", "name": SITE["name"], "url": SITE["domain"]}},
+        {"@type": "BreadcrumbList", "itemListElement": [          # 12/08 화면 위치 줄과 같게
+            {"@type": "ListItem", "position": 1, "name": SITE["name"], "item": SITE["domain"] + home},
+            {"@type": "ListItem", "position": 2, "name": "시공 사례", "item": canonical}]}]}
     body = """<section class="plist cases"><div class="wrap">
 <h1>%s 시공 사례</h1>
 <p class="intro">현장 하나를 처음부터 끝까지 사진 순서대로 정리했습니다. %d곳.</p>

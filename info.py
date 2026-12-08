@@ -332,8 +332,12 @@ def _build_service(b, name, cfg, posts):
     title = "%s | %s" % (cfg["list_h1"], SITE["name"])
     desc = cfg["list_desc"]
     canonical = SITE["domain"] + url_of(svc=name)
-    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "description": desc, "url": canonical,
-          "isPartOf": {"@type": "WebSite", "name": SITE["name"], "url": SITE["domain"]}}
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "CollectionPage", "name": title, "description": desc, "url": canonical,
+         "isPartOf": {"@type": "WebSite", "name": SITE["name"], "url": SITE["domain"]}},
+        {"@type": "BreadcrumbList", "itemListElement": [          # 12/08 화면 위치 줄과 같게
+            {"@type": "ListItem", "position": 1, "name": SITE["name"], "item": SITE["domain"] + home},
+            {"@type": "ListItem", "position": 2, "name": "정보글", "item": canonical}]}]}
     body = """<section class="plist"><div class="wrap">
 <h1>%s</h1>
 <p class="intro">현장에서 실제로 겪은 것만 씁니다. 글 %d편.</p>

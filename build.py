@@ -691,6 +691,15 @@ def jsonld(svc, region=None):
             "@type": "Service", "name": svc["offer"]}}],
     }
     graph = [d]
+    # 이동경로(BreadcrumbList) — 12/08 54째방. 화면 위 crumb() 줄과 똑같은 두 칸만 (종목 첫 페이지는 줄이 없으니 안 넣음).
+    home = home_of(svc, region)
+    if home:
+        import re as _re
+        graph.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": _re.sub(r"\s*\(?첫 페이지\)?$", "", home["home_label"]),
+             "item": SITE["domain"] + url_of(home)},
+            {"@type": "ListItem", "position": 2, "name": region["name"] if region else svc["label"],
+             "item": SITE["domain"] + url_of(svc, region)}]})
     # FAQPage — AI 검색·구글 스니펫이 질문-답변 쌍을 그대로 가져간다.
     # 화면에 안 보이는 질문을 넣으면 규정 위반이므로, 반드시 faq() 가 출력하는 것과 같은 목록을 쓴다.
     qas = faq_items(svc, region)

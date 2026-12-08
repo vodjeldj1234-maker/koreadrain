@@ -56,10 +56,13 @@ def page(b, c):
                 "됩니다. 우수관·트렌치·보도블록·카스토퍼·에어컨 배관·렉산 캐노피를 같은 업체가 직접 와서 합니다. 사진을 같이 보내 주시면 한 번에 견적 드립니다."))
     faq.append(("견적을 받으려면 무엇을 보내야 하나요?",
                 "전체가 보이는 사진, 문제 부위 가까이 찍은 사진, 그리고 주소(동네까지)면 됩니다. 종목별로 보내 주실 사진은 견적 문의 안내에 정리해 두었습니다."))
-    ld = json.dumps({"@context": "https://schema.org", "@type": "WebPage", "name": title, "url": canonical,
+    ld = json.dumps([{"@context": "https://schema.org", "@type": "WebPage", "name": title, "url": canonical,
                      "description": desc, "inLanguage": "ko",
                      "about": {"@type": "City", "name": c["official"]},
-                     "publisher": {"@type": "Organization", "name": S["name"], "telephone": S["phone"]}}, ensure_ascii=False)
+                     "publisher": {"@type": "Organization", "name": S["name"], "telephone": S["phone"]}},
+                    {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [   # 12/08 화면 위치 줄과 같게
+                        {"@type": "ListItem", "position": 1, "name": "출장 지역", "item": S["domain"] + url()},
+                        {"@type": "ListItem", "position": 2, "name": c["short"], "item": canonical}]}], ensure_ascii=False)
     region = {"kind": "city", "name": c["name"]}
     fq = "".join('<div class="fq"><b><i>Q</i>%s</b><p>%s</p></div>' % (html.escape(q), html.escape(a)) for q, a in faq)
     body = """<div class="crumb"><div class="wrap"><a href="%s">출장 지역</a><span>&rsaquo;</span>%s</div></div>
