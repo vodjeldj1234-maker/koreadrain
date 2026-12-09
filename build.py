@@ -619,6 +619,9 @@ document.addEventListener("click", function (e) {
 })();
 </script>
 """
+# 전화 버튼 안내창 (12/09 54째방) — 처음 누르면 「사진 보내 주시면 견적이 쉽다」 한 번 뜨고 전화 걸기
+from call_note import CALL_NOTE
+COPY_JS += CALL_NOTE
 # AI 상담 채팅창 (53째방) — SITE["ai_chat"] 에 Worker 주소가 있을 때만. COPY_JS 는 모든 꼬리말(정보글 포함)에 붙으므로 여기 얹는다.
 if SITE.get("ai_chat"):
     COPY_JS += ('<script src="/ai-chat.js" data-site="koreadrain" data-name="%s" data-phone="%s" data-endpoint="%s" defer></script>\n'
@@ -889,7 +892,7 @@ def main():
 %s<div class="links" style="margin:18px auto 0"><a href="/">첫 페이지로<i>&rsaquo;</i></a></div>
 </div></section>
 <div class="fixed"><a class="f-call" href="tel:%s">📞 전화 걸기</a><a class="f-sms" href="sms:%s">💬 사진 문자</a></div>
-</body></html>""" % (ctabtns(), SITE["phone_raw"], SITE["phone_raw"])
+%s</body></html>""" % (ctabtns(), SITE["phone_raw"], SITE["phone_raw"], CALL_NOTE)
     write(os.path.join(DIST, "404.html"), nf)
     # (_redirects 는 Netlify 전용이라 34째방에서 뺐다 — GitHub Pages 는 읽지 않는다. https 강제는 Pages 설정이 한다)
 
